@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на прием - Кузма Шацкий</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .entry-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .entry-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .entry-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .entry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            padding: 1rem;
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(123, 155, 168, 0.1);
+        }
+
+        .submit-btn {
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(123, 155, 168, 0.3);
+        }
+
+        .entry-message {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .entry-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+
+        .back-link:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <button class="hamburger-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="/preview/" class="nav-link">Главная</a>
+                <a href="/preview/experience.html" class="nav-link">Опыт и образование</a>
+                <div class="nav-item">
+                    <a href="javascript:void(0)" class="nav-link">Направления работы</a>
+                    <div class="nav-dropdown">
+                        <a href="/preview/research.html" class="nav-dropdown-link">Глубинное исследование структуры личности</a>
+                        <a href="/preview/therapy.html" class="nav-dropdown-link">Психоаналитическая терапия взрослых и подростков</a>
+                        <a href="/preview/consultation.html" class="nav-dropdown-link">Консультации взрослых и подростков</a>
+                        <a href="/preview/family.html" class="nav-dropdown-link">Консультирование детско-родительских отношений</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('navLinks');
+            const hamburger = document.querySelector('.hamburger-menu');
+            if (!menu.contains(event.target) && !hamburger.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+
+    <div class="entry-container">
+        <h1 class="entry-title">Запись на прием</h1>
+        <p class="entry-subtitle">Кузма Шацкий - Психолог-психоаналитик</p>
+        
+        <form id="entryForm" class="entry-form">
+            <div class="form-group">
+                <label for="name" class="form-label">Ваше имя</label>
+                <input type="text" id="name" name="name" class="form-input" required placeholder="Введите ваше имя">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone" class="form-label">Телефон</label>
+                <input type="tel" id="phone" name="phone" class="form-input" required placeholder="8(XXX)-XXX-XX-XX">
+            </div>
+            
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+        
+        <div id="entryMessage" class="entry-message"></div>
+        
+        <a href="/preview/" class="back-link">← Вернуться на главную</a>
+    </div>
+
+    <script src="entry-kuzma.js"></script>
+</body>
+</html>
